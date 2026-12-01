@@ -804,10 +804,28 @@ const datumText = d => { const [y, m, t] = d.split('-'); return `${+t}. ${['Janu
 //   {{startsumme:a+b+c}} / {{absumme:a+b+c}}  Summe mehrerer Produkte, {{startmenge:slug}} Menge der Standardauswahl
 function preisPlatzhalter(html, quelle) {
   const ct = q => { const fr = q.unitFraction; return V.roundHalfUp(fr[0] * 10000, fr[1]) / 100; };
-  const fmt = n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ct';
+  const fmt = n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0ct';
   const prod = slug => { const p = bySlug[slug]; if (!p || p.unit !== 'Stück') throw new Error('Preis-Platzhalter: kein Stück-Produkt ' + slug + ' in ' + quelle); return p; };
   const start = slug => PF.quote(prod(slug), PF.defaults(prod(slug)));
   const best = slug => PF.lowest(prod(slug)).quote;
+  // {{preis:slug:key=id,key=id}} Stückpreis, {{gesamt:slug:key=id,…}} Gesamtpreis einer bestimmten Auswahl
+  // (nicht genannte Optionen wie Standardauswahl). Unbekannte Optionen oder Kombinationen brechen den Build ab.
+  const auswahl = (slug, spec) => {
+    const p = prod(slug), sel = PF.defaults(p);
+    for (const paar of spec.split(',')) {
+      const [k, id] = paar.split('=');
+      const g = p.options.find(o => o.key === k);
+      const c = g && g.choices.find(x => x.id === id);
+      if (!c || c.onRequest || c.custom) throw new Error('Preis-Platzhalter: keine Auswahl ' + paar + ' für ' + slug + ' in ' + quelle);
+      sel[k] = id;
+    }
+    if (!PF.available(p, sel)) throw new Error('Preis-Platzhalter: Kombination nicht verfügbar ' + spec + ' in ' + quelle);
+    return PF.quote(p, sel);
+  };
+  html = html.replace(/\{\{(preis|gesamt):([a-z0-9-]+):([A-Za-z0-9=,._-]+)\}\}/g, (m, art, slug, spec) => {
+    const q = auswahl(slug, spec);
+    return art === 'preis' ? fmt(ct(q)) : V.euros(q.totalCents);
+  });
   return html.replace(/\{\{(start|ab|startsumme|absumme|startmenge):([a-z0-9+-]+)\}\}/g, (m, art, arg) => {
     const slugs = arg.split('+');
     if (art === 'start') return fmt(ct(start(arg)));
