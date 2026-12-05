@@ -38,6 +38,21 @@ const DEFAULT_OG = ogImage(products.find(p => p.slug === 'tueten').image);
 // "ab 12,00 ct" → "ab 12 ct" (für Titel)
 const shortPrice = p => V.fromPrice(p).replace(',00 ', ' ');
 
+// "ab"-Preis pro Stück bei Tüten nach Gewicht ({{abstueck}} im Titel): kleinster Stückpreis aller Auswahlen,
+// gerechnet wie im Konfigurator (Kilopreis × Gramm pro Stück).
+function abStueck(p) {
+  if (!p.pieces) throw new Error('{{abstueck}} nur bei Produkten mit Stückgewicht: ' + p.slug);
+  let min = Infinity;
+  for (const s of PF.combinations(p)) {
+    if (!PF.available(p, s)) continue;
+    const q = PF.quote(p, s);
+    if (q.onRequest) continue;
+    const g = typeof p.pieces.grams === 'number' ? p.pieces.grams : p.pieces.grams[s[p.pieces.by]];
+    min = Math.min(min, q.unit * g / 10);
+  }
+  return 'ab ' + min.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ct/Stück';
+}
+
 // Texte aus den Inhaltsdateien (mit HTML-Zeichen wie &uuml;) als reiner Text für JSON-LD
 const ENT = { amp: '&', quot: '"', lt: '<', gt: '>', nbsp: ' ', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß', ndash: '–', mdash: '—', times: '×', shy: '', eacute: 'é', sup2: '²', sup3: '³', euro: '€', bdquo: '„', ldquo: '“', rdquo: '”', middot: '·' };
 const plain = s => String(s).replace(/<[^>]*>/g, '').replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&(\w+);/g, (m, k) => {
@@ -468,7 +483,7 @@ function page(p) {
     c.seo ? `<details class="pf-acc"><summary>Mehr über ${esc(p.catalog.title)}</summary><div class="pf-acc-body pf-prose">${c.seo}</div></details>` : '',
   ].filter(Boolean).join('\n      ');
 
-  const title = c.title.replace('{{ab}}', esc(shortPrice(p)));
+  const title = c.title.replace('{{ab}}', () => esc(shortPrice(p))).replace('{{abstueck}}', () => esc(abStueck(p)));
   return `${top({ title, description: c.description, path: p.url, jsonld: c.jsonld, extraLd: [productLd(p, c), faqLd(c.faq)], image: ogImage(p.image), source: 'data/products.json und content/produkte/' + p.slug + '.html' })}
 <main>
 <section class="pf-buy" aria-label="Produkt konfigurieren">
@@ -1054,10 +1069,33 @@ const pages = [['assets/pf-katalog.js', katalog], ['sitemap.xml', sitemap], ['ll
   .concat([['index.html', 'start'], ['ueber-uns/index.html', 'ueber-uns'], ['designservice/index.html', 'designservice'], ['muster/index.html', 'muster'],
     ['impressum/index.html', 'impressum'], ['datenschutz/index.html', 'datenschutz']].map(([f, n]) => [f, () => sitePage(n)]));
 
+// Weiterleitungen aus data/site.json → weiterleitungen ({ "/alt/": "/neu/" }): zusammengelegte Seiten.
+// GitHub Pages kennt keine 301, deshalb eine Seite mit sofortiger Weiterleitung und canonical aufs Ziel.
+// Keine Seite darf noch auf eine alte Adresse verlinken.
+const weiterleitungen = Object.entries(site.weiterleitungen || {});
+const redirectPage = nach => `<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Weitergeleitet | PackFactory</title>
+<link rel="canonical" href="${ORIGIN}${nach}">
+<meta http-equiv="refresh" content="0; url=${nach}">
+<script>location.replace(${JSON.stringify(nach)} + location.hash)</script>
+</head>
+<body><p>Diese Seite ist umgezogen: <a href="${nach}">weiter zur neuen Seite</a>.</p></body>
+</html>
+`;
+for (const [von, nach] of weiterleitungen) {
+  if (pages.some(([rel]) => '/' + rel.replace(/index\.html$/, '') === von)) throw new Error('Weiterleitung ' + von + ' ist zugleich eine Seite');
+  if (!pages.some(([rel]) => '/' + rel.replace(/index\.html$/, '') === nach)) throw new Error('Weiterleitungsziel ' + nach + ' gibt es nicht');
+}
+const redirects = weiterleitungen.map(([von, nach]) => [path.join(von.replace(/^\/|\/$/g, ''), 'index.html'), () => redirectPage(nach)]);
+
 const stale = [];
-for (const [rel, render] of pages) {
+for (const [rel, render] of pages.concat(redirects)) {
   const file = path.join(ROOT, rel);
   const html = render();
+  for (const [von] of weiterleitungen) if (html.includes('href="' + von + '"')) throw new Error(rel + ' verlinkt noch auf die alte Adresse ' + von);
   const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   if (old === html) continue;
   if (CHECK) stale.push(rel);

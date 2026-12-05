@@ -153,7 +153,10 @@
     "pizzakartons",
     "takeaway-boxen",
     "/asiaboxen-bedrucken/",
-    "/baeckertueten-bedrucken/",
+    {
+      "slug": "broetchentueten",
+      "label": "Bäckertüten"
+    },
     {
       "slug": "kaffeebecher-single-wall",
       "label": "Kaffeebecher"
@@ -279,5 +282,8 @@
     "bewertung": "5,0",
     "anzahl": 29,
     "url": "https://maps.google.com/maps?cid=18151248603790209457"
+  },
+  "weiterleitungen": {
+    "/baeckertueten-bedrucken/": "/produkte/broetchentueten/"
   }
 }
