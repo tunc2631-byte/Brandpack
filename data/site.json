@@ -16,6 +16,12 @@
         "slug": "salatschalen",
         "name": "Salatschalen",
         "tagline": "Deine Bowl. Dein Look."
+      },
+      {
+        "slug": "apothekentueten",
+        "name": "Apothekentüten",
+        "tagline": "Deine Apotheke an jeder Hand.",
+        "kicker": "Neu für Apotheken"
       }
     ]
   },
@@ -128,6 +134,15 @@
         "kuru-pasta",
         "tueten"
       ]
+    },
+    {
+      "id": "apotheke",
+      "label": "Apotheke",
+      "bild": "apothekentueten",
+      "set": [
+        "apothekentueten"
+      ],
+      "seite": "/produkte/apothekentueten/"
     }
   ],
   "bestseller": [
@@ -284,6 +299,7 @@
     "url": "https://maps.google.com/maps?cid=18151248603790209457"
   },
   "weiterleitungen": {
-    "/baeckertueten-bedrucken/": "/produkte/broetchentueten/"
+    "/baeckertueten-bedrucken/": "/produkte/broetchentueten/",
+    "/apotheken/": "/produkte/apothekentueten/"
   }
 }

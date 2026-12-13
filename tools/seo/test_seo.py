@@ -7,8 +7,8 @@ from seo import audit, parse_page, shift_months, ROOT
 
 # Anzahl folgt aus data/products.json: je Produkt eine Seite und eine Katalogkarte, dazu 6 weitere Seiten (Start, Über uns, Designservice, Muster, Impressum, Datenschutz)
 PRODUCTS = len(json.loads((Path(__file__).resolve().parents[2] / 'data/products.json').read_text(encoding='utf-8')))
-# Branchenseiten aus data/site.json
-BRANCHEN = len(json.loads((Path(__file__).resolve().parents[2] / 'data/site.json').read_text(encoding='utf-8'))['branchen'])
+# Branchenseiten aus data/site.json (Branchen mit "seite" verlinken auf eine bestehende Seite und haben keine eigene)
+BRANCHEN = len([b for b in json.loads((Path(__file__).resolve().parents[2] / 'data/site.json').read_text(encoding='utf-8'))['branchen'] if not b.get('seite')])
 # Ratgeber: Übersicht plus ein Artikel je Datei in content/ratgeber
 RATGEBER = 1 + len(list((Path(__file__).resolve().parents[2] / 'content/ratgeber').glob('*.html')))
 # Themen- und Kategorieseiten in content/themen

@@ -26,7 +26,7 @@
     });
     var info = document.getElementById('pf-filter-state');
     if (state.branche) {
-      info.textContent = 'Passend für ' + labels[state.branche] + ' · ' + shown + ' Produkte ';
+      info.textContent = 'Passend für ' + labels[state.branche] + ' · ' + shown + (shown === 1 ? ' Produkt ' : ' Produkte ');
       var x = document.createElement('button');
       x.type = 'button'; x.className = 'pf-link-btn'; x.textContent = 'Alle Branchen zeigen';
       x.addEventListener('click', function () { state.branche = null; apply(); });
@@ -36,14 +36,15 @@
       if (window.pfAddSet && window.PF_KATALOG && window.PF_KATALOG.sets.some(function (s) { return s.id === b; })) {
         var set = document.createElement('button');
         set.type = 'button'; set.className = 'pf-btn pf-btn-primary pf-btn-sm pf-set-btn';
-        set.textContent = 'Set für ' + labels[b] + ' in den Warenkorb';
+        var items = window.PF_KATALOG.sets.filter(function (s) { return s.id === b; })[0].items;
+        set.textContent = items.length === 1 ? window.PF_KATALOG.produkte[items[0]].title + ' in den Warenkorb' : 'Set für ' + labels[b] + ' in den Warenkorb';
         set.addEventListener('click', function () { window.pfAddSet(b); });
         info.appendChild(set);
         var info2 = window.PF_KATALOG.sets.filter(function (s) { return s.id === b; })[0];
         if (info2 && info2.url) {
           var more = document.createElement('a');
           more.className = 'pf-link-btn'; more.href = info2.url;
-          more.textContent = 'Mehr zur Branche';
+          more.textContent = info2.items.length === 1 ? 'Preise und Beispiele' : 'Mehr zur Branche';
           info.insertBefore(more, set);
         }
       }

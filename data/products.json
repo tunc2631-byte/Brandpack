@@ -1229,6 +1229,184 @@
     }
   },
   {
+    "slug": "apothekentueten",
+    "url": "/produkte/apothekentueten/",
+    "name": "Apothekentüten",
+    "image": "/Bilder/web/apothekentueten-karte-960.webp",
+    "unit": "Stück",
+    "qtyKey": "menge",
+    "catalog": {
+      "title": "Apothekentüten",
+      "tags": [
+        "papiertüten"
+      ]
+    },
+    "badge": "Neu",
+    "branchen": [
+      "apotheke"
+    ],
+    "related": [],
+    "notes": [
+      "Preise inklusive Druck und Lieferung."
+    ],
+    "kontakt": {
+      "tel": "+4917673216419",
+      "telText": "0176 73216419",
+      "email": "apotheken@pack-factory.de"
+    },
+    "options": [
+      {
+        "key": "size",
+        "label": "Größe",
+        "choices": [
+          {
+            "id": "klein",
+            "label": "18 × 8 × 22 cm",
+            "detail": "Rezept, einzelne Packungen"
+          },
+          {
+            "id": "standard",
+            "label": "22 × 10 × 28 cm",
+            "detail": "Standard am HV‑Tisch",
+            "default": true
+          },
+          {
+            "id": "gross",
+            "label": "Andere Größe",
+            "detail": "z. B. für die Freiwahl, auf Anfrage",
+            "onRequest": true
+          }
+        ]
+      },
+      {
+        "key": "material",
+        "label": "Ausführung",
+        "choices": [
+          {
+            "id": "weiss",
+            "label": "Weiß",
+            "detail": "Henkel in deiner Hausfarbe"
+          },
+          {
+            "id": "braun",
+            "label": "Braun",
+            "detail": "100 % Recyclingpapier"
+          }
+        ]
+      },
+      {
+        "key": "menge",
+        "label": "Menge",
+        "choices": [
+          {
+            "id": "15000",
+            "label": "15.000 Stück"
+          },
+          {
+            "id": "30000",
+            "label": "30.000 Stück",
+            "tip": true
+          },
+          {
+            "id": "50000",
+            "label": "50.000 Stück"
+          },
+          {
+            "id": "75000",
+            "label": "75.000 Stück"
+          },
+          {
+            "id": "100000",
+            "label": "100.000 Stück"
+          }
+        ],
+        "note": "Mehrere Filialen: ein gemeinsames Design für alle Standorte, größere Menge, besserer Preis. Mehr als 100.000 Stück auf Anfrage."
+      }
+    ],
+    "pricing": {
+      "basis": "unit",
+      "by": [
+        "size",
+        "material",
+        "menge"
+      ],
+      "table": {
+        "klein": {
+          "weiss": {
+            "15000": 1130,
+            "30000": 1080,
+            "50000": 1050,
+            "75000": 980,
+            "100000": 950
+          },
+          "braun": {
+            "15000": 1090,
+            "30000": 1040,
+            "50000": 1010,
+            "75000": 940,
+            "100000": 910
+          }
+        },
+        "standard": {
+          "weiss": {
+            "15000": 1230,
+            "30000": 1180,
+            "50000": 1150,
+            "75000": 1090,
+            "100000": 1050
+          },
+          "braun": {
+            "15000": 1150,
+            "30000": 1100,
+            "50000": 1070,
+            "75000": 1010,
+            "100000": 970
+          }
+        }
+      },
+      "qty": {
+        "by": "menge"
+      }
+    },
+    "rechner": {
+      "frage": "Wie viele Tüten gibst du am Tag aus?",
+      "start": 200,
+      "tage": 6,
+      "vorrat": [
+        4,
+        6
+      ],
+      "hinweis": "Im Schnitt sind es ca. 200 Tüten am Tag (100–500, große Apotheken bis 1.000). Wegen der Produktionszeit empfehlen wir Vorrat für 4–6 Monate."
+    },
+    "designs": {
+      "wort": "Tüte",
+      "artikel": "Deine",
+      "titel": "Gestaltungsbeispiel",
+      "bilder": [
+        {
+          "file": "tuete-design-apotheke-rot",
+          "name": "Muster Apotheke, Weiß mit rotem Henkel",
+          "color": "#C8102E"
+        },
+        {
+          "file": "tuete-design-apotheke-braun",
+          "name": "Muster Apotheke, Braun",
+          "color": "#B98A62"
+        },
+        {
+          "file": "tuete-design-apotheke-blau",
+          "name": "Muster Apotheke, Weiß mit blauem Henkel",
+          "color": "#1F5AA6"
+        },
+        {
+          "file": "tuete-design-apotheke-gruen",
+          "name": "Muster Apotheke, Weiß mit grünem Henkel",
+          "color": "#23733F"
+        }
+      ]
+    }
+  },
+  {
     "slug": "kuru-pasta",
     "url": "/produkte/kuru-pasta/",
     "name": "Kuru Pasta Kutusu",

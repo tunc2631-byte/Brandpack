@@ -189,7 +189,7 @@ function footer({ wa = true } = {}) {
   <div class="pf-wrap pf-foot-grid">
     <div class="pf-foot-brand">
       <img src="/Bilder/packfactory-logo.webp" alt="PackFactory" width="900" height="637" loading="lazy">
-      <p>Individuelle Verpackungslösungen für Gastronomie und Foodservice.</p>
+      <p>Individuelle Verpackungslösungen für Gastronomie, Foodservice und Apotheken.</p>
       <p><a href="https://wa.me/491776990017" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+491776990017">0177 6990017</a> · <a href="mailto:info@pack-factory.de">info@pack-factory.de</a></p>
     </div>
     <nav aria-label="Produkte"><h2>Produkte</h2><ul>
@@ -265,7 +265,7 @@ function blocks() {
   // Branchen-Leiste: ein Tipp filtert "Alle Produkte" nach Branche (Bild: branchen[].bild in data/site.json)
   const branche = b => {
     const n = products.filter(p => p.branchen.includes(b.id)).length;
-    return `      <button type="button" class="pf-cat" data-branche="${esc(b.id)}" aria-pressed="false"><span class="pf-cat-img"><img src="${esc(small(bySlug[b.bild].image))}" alt="" width="480" height="480" loading="lazy" decoding="async"></span><b>${esc(b.label)}</b><span>${n} Produkte</span></button>`;
+    return `      <button type="button" class="pf-cat" data-branche="${esc(b.id)}" aria-pressed="false"><span class="pf-cat-img"><img src="${esc(small(bySlug[b.bild].image))}" alt="" width="480" height="480" loading="lazy" decoding="async"></span><b>${esc(b.label)}</b><span>${n} ${n === 1 ? 'Produkt' : 'Produkte'}</span></button>`;
   };
   // Einstieg wie bei Apple: Reiter wählen ein Bestseller-Produkt, darunter echte Kundendesigns zum Wischen
   // (data/site.json → hero.produkte; Umschalten in assets/pf-home.js, ohne JavaScript bleibt das erste sichtbar)
@@ -274,8 +274,8 @@ function blocks() {
   const copy = (x, i) => {
     const hp = bySlug[x.slug];
     return `      <div class="pf-shop-panel" id="pf-panel-${esc(x.slug)}" role="tabpanel" aria-labelledby="pf-tab-${esc(x.slug)}" data-panel="${i}"${i ? ' hidden' : ''}>
-        <p class="pf-shop-kicker">${esc(h.kicker)}</p>
-        <h2 class="pf-shop-name">${esc(x.name)}</h2>
+        <p class="pf-shop-kicker">${esc(x.kicker || h.kicker)}</p>
+        <h2 class="pf-shop-name"${[...x.name].length > 12 ? ` style="--k:${(11.5 / [...x.name].length).toFixed(2)}"` : ''}>${esc(x.name)}</h2>
         <p class="pf-shop-tag">${esc(x.tagline)}</p>
         <p class="pf-shop-price"><b>${esc(V.fromPrice(hp))}</b> pro ${esc(hp.unit)}<span>Design und Muster kostenlos</span></p>
         <div class="pf-hero-cta">
@@ -290,8 +290,8 @@ ${designPick(designsOf(bySlug[x.slug]), 'web', '(max-width: 860px) 76vw, 480px')
   const hero = `<section class="pf-hero pf-shop-hero" aria-label="Bestseller">
   <div class="pf-wrap pf-shop-in">
     <div class="pf-shop-copy">
-      <h1 class="pf-shop-claim">Verpackungen mit Logo für die Gastronomie<span>Deine Marke. Auf jeder Verpackung.</span></h1>
-      <div class="pf-shop-tabs" role="tablist" aria-label="Bestseller wählen">
+      <h1 class="pf-shop-claim">Verpackungen mit Logo für Gastronomie und Apotheken<span>Deine Marke. Auf jeder Verpackung.</span></h1>
+      <div class="pf-shop-tabs" role="tablist" aria-label="Produkt wählen">
 ${h.produkte.map(tab).join('\n')}
       </div>
 ${h.produkte.map(copy).join('\n')}
@@ -399,7 +399,7 @@ function priceTable(p) {
 function calculator(p) {
   const r = p.rechner;
   return `
-      <details class="pf-calc" id="pf-calc" hidden>
+      <details class="pf-calc" id="pf-calc" hidden${r.vorrat ? ` data-vorrat="${r.vorrat.join('-')}"` : ''}>
         <summary><span class="pf-calc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2h5M12 2v3"/></svg></span><span><b>Wie lange reicht das?</b><small>Mengenrechner</small></span></summary>
         <div class="pf-calc-body">
           <label class="pf-calc-q" for="pf-perday">${esc(r.frage)}</label>
@@ -408,11 +408,10 @@ function calculator(p) {
             <input type="number" id="pf-perday-n" min="1" max="20000" inputmode="numeric" value="${r.start}" aria-label="Anzahl pro Tag">
           </div>
           <div class="pf-calc-days" role="group" aria-label="Verkaufstage pro Woche">
-            <button type="button" class="pf-calc-day" data-days="6" aria-pressed="false">6 Tage pro Woche</button>
-            <button type="button" class="pf-calc-day active" data-days="7" aria-pressed="true">7 Tage pro Woche</button>
+${[6, 7].map(d => { const on = d === (r.tage || 7); return `            <button type="button" class="pf-calc-day${on ? ' active' : ''}" data-days="${d}" aria-pressed="${on}">${d} Tage pro Woche</button>`; }).join('\n')}
           </div>
           <ul class="pf-calc-res" id="pf-calc-res" aria-live="polite"></ul>
-          <p class="pf-calc-note" id="pf-calc-note">Ein Stück pro Verkauf. Tippe auf eine Menge, um sie auszuwählen.</p>
+          <p class="pf-calc-note" id="pf-calc-note">${esc(r.hinweis || 'Ein Stück pro Verkauf.')} Tippe auf eine Menge, um sie auszuwählen.</p>
         </div>
       </details>`;
 }
@@ -471,7 +470,9 @@ function page(p) {
   const s = V.summary(p, sel);
   const msg = V.message(p, sel, null);
   const waHref = 'https://wa.me/491776990017?text=' + encodeURIComponent(msg);
-  const mailHref = 'mailto:info@pack-factory.de?subject=' + encodeURIComponent('Anfrage ' + p.catalog.title) + '&body=' + encodeURIComponent(V.emailBody(p, sel, null));
+  // Eigener Ansprechpartner je Produkt (products.json → kontakt), sonst Hauptnummer und info@
+  const k = Object.assign({ tel: '+491776990017', telText: '0177 6990017', email: 'info@pack-factory.de' }, p.kontakt);
+  const mailHref = 'mailto:' + k.email + '?subject=' + encodeURIComponent('Anfrage ' + p.catalog.title) + '&body=' + encodeURIComponent(V.emailBody(p, sel, null));
   const related = p.related.map(r => productCard(bySlug[r])).join('\n      ');
   const mini = products.map(o => ({ slug: o.slug, url: o.url, title: o.catalog.title, img: small(o.image), from: V.fromPrice(o) }));
   const data = JSON.stringify({ product: p, catalog: mini }).replace(/</g, '\\u003c');
@@ -513,7 +514,7 @@ ${(p.notes || []).map(n => `    <p class="pf-note pf-note-top">${esc(n)}</p>`).j
       <button type="button" class="pf-btn pf-btn-primary" id="pf-add" onclick="addCurrentToCart()">${CART_ICON}In den Warenkorb</button>
       <a id="wa-link" class="pf-btn pf-btn-wa" href="${esc(waHref)}" target="_blank" rel="noopener">${WA_ICON}Direkt per WhatsApp anfragen</a>
     </div>
-    <p class="pf-buy-links"><a href="tel:+491776990017" aria-label="Anrufen: 0177 6990017">Anrufen</a><span aria-hidden="true">·</span><a id="email-link" href="${esc(mailHref)}">E-Mail</a><span aria-hidden="true">·</span><a class="pf-buy-sample" href="/muster/">Kostenlose Muster</a></p>
+    <p class="pf-buy-links"><a href="tel:${esc(k.tel)}" aria-label="Anrufen: ${esc(k.telText)}">Anrufen</a><span aria-hidden="true">·</span><a id="email-link" href="${esc(mailHref)}">E-Mail</a><span aria-hidden="true">·</span><a class="pf-buy-sample" href="/muster/">Kostenlose Muster</a></p>
     </div>
 
     <ul class="pf-assure">
@@ -522,7 +523,7 @@ ${c.assure.split('\n').map(l => '      ' + l.replace('<li>', `<li>${CHECK_ICON}<
   </div>
 </section>
 
-<section class="pf-section pf-related" aria-labelledby="pf-related-h">
+${related ? `<section class="pf-section pf-related" aria-labelledby="pf-related-h">
   <div class="pf-wrap">
     <h2 class="pf-h2" id="pf-related-h">Passt zu ${esc(p.catalog.title)}. <span>Alles im selben Look bestellen.</span></h2>
     <div class="pf-rail">
@@ -530,7 +531,7 @@ ${c.assure.split('\n').map(l => '      ' + l.replace('<li>', `<li>${CHECK_ICON}<
     </div>
     ${branchLinks(p)}
   </div>
-</section>
+</section>` : ''}
 ${c.service ? `
 <section class="pf-section pf-service">
   <div class="pf-wrap">
@@ -565,8 +566,8 @@ ${c.service ? `
     <p>Frag jetzt an. Wir antworten innerhalb von 24 Stunden und gestalten deinen Entwurf kostenlos.</p>
     <div class="pf-cta-row">
       <a class="pf-btn pf-btn-wa" href="https://wa.me/491776990017?text=${encodeURIComponent('Hallo, ich möchte ' + p.catalog.title + ' anfragen.')}" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a>
-      <a class="pf-btn pf-btn-ghost" href="tel:+491776990017">Anrufen</a>
-      <a class="pf-btn pf-btn-ghost" href="mailto:info@pack-factory.de">E-Mail</a>
+      <a class="pf-btn pf-btn-ghost" href="tel:${esc(k.tel)}">Anrufen</a>
+      <a class="pf-btn pf-btn-ghost" href="mailto:${esc(k.email)}">E-Mail</a>
     </div>
   </div>
 </section>
@@ -613,8 +614,11 @@ const readParts = file => {
   }, null);
   return parts;
 };
-const branchen = site.branchen.map(b => Object.assign({}, b, readParts('content/branchen/' + b.id + '.html')));
-branchen.forEach(b => { b.url = '/branchen/' + b.slug + '/'; });
+// Branche mit "seite" (z. B. Apotheke mit nur einem Produkt): keine eigene Branchenseite, damit sie nicht mit
+// der Produktseite um dieselben Suchwörter konkurriert. Filter, Footer und "Passend für" verlinken auf seite.
+const branchen = site.branchen.map(b => b.seite ? Object.assign({}, b, { url: b.seite }) : Object.assign({}, b, readParts('content/branchen/' + b.id + '.html')));
+branchen.forEach(b => { if (!b.seite) b.url = '/branchen/' + b.slug + '/'; });
+const branchenSeiten = branchen.filter(b => !b.seite);
 const brancheUrl = id => branchen.find(b => b.id === id).url;
 
 function minQty(p) {
@@ -732,7 +736,7 @@ function branchePage(b) {
   const auto = [['Welche Verpackungen brauche ich für ' + b.label + '?', 'Unser Set für ' + b.label + ': ' + list(names) + '. Alles mit deinem Logo und im selben Look.']]
     .concat(autoFaq(setP, lzText)).map(([q, a]) => `<details class="pf-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n');
   const faq = b.faq + '\n' + auto;
-  const cats = branchen.map(o => `      <a class="pf-cat${o.id === b.id ? ' active' : ''}" href="${esc(o.url)}"${o.id === b.id ? ' aria-current="page"' : ''}><span class="pf-cat-img"><img src="${esc(small(bySlug[o.bild].image))}" alt="" width="480" height="480" loading="lazy" decoding="async"></span><b>${esc(o.label)}</b><span>${products.filter(p => p.branchen.includes(o.id)).length} Produkte</span></a>`).join('\n');
+  const cats = branchen.map(o => `      <a class="pf-cat${o.id === b.id ? ' active' : ''}" href="${esc(o.url)}"${o.id === b.id ? ' aria-current="page"' : ''}><span class="pf-cat-img"><img src="${esc(small(bySlug[o.bild].image))}" alt="" width="480" height="480" loading="lazy" decoding="async"></span><b>${esc(o.label)}</b><span>${((n) => n + (n === 1 ? ' Produkt' : ' Produkte'))(products.filter(p => p.branchen.includes(o.id)).length)}</span></a>`).join('\n');
   const crumbs = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'PackFactory', item: ORIGIN + '/' },
     { '@type': 'ListItem', position: 2, name: plain(b.label), item: ORIGIN + b.url }] }, null, 2);
@@ -1056,13 +1060,13 @@ ${trSeiten.map(t => `- [${plain(t.h1)}](${ORIGIN}${t.url})`).join('\n')}
 // Sitemap: alle Seiten, neue Produkte kommen automatisch dazu. Ohne lastmod, weil ein
 // von Hand gepflegtes Datum schnell veraltet und Google es dann ignoriert.
 function sitemap() {
-  const paths = ['/', '/ueber-uns/', '/designservice/', '/muster/'].concat(products.map(p => p.url), branchen.map(b => b.url), themen.map(t => t.url), ['/ratgeber/'], ratgeber.map(a => a.url), trSeiten.map(t => t.url), ['/impressum/', '/datenschutz/']);
+  const paths = ['/', '/ueber-uns/', '/designservice/', '/muster/'].concat(products.map(p => p.url), branchenSeiten.map(b => b.url), themen.map(t => t.url), ['/ratgeber/'], ratgeber.map(a => a.url), trSeiten.map(t => t.url), ['/impressum/', '/datenschutz/']);
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     paths.map(u => `  <url><loc>${ORIGIN}${u}</loc></url>`).join('\n') + '\n</urlset>\n';
 }
 
 const pages = [['assets/pf-katalog.js', katalog], ['sitemap.xml', sitemap], ['llms.txt', llms]].concat(products.map(p => [path.join('produkte', p.slug, 'index.html'), () => page(p)]))
-  .concat(branchen.map(b => [path.join('branchen', b.slug, 'index.html'), () => branchePage(b)]))
+  .concat(branchenSeiten.map(b => [path.join('branchen', b.slug, 'index.html'), () => branchePage(b)]))
   .concat(themen.map(t => [path.join(t.id, 'index.html'), () => themaPage(t)]))
   .concat(trSeiten.map(t => [path.join(t.url.replace(/^\/|\/$/g, ''), 'index.html'), () => trPage(t)]))
   .concat([['ratgeber/index.html', ratgeberIndex]], ratgeber.map(a => [path.join('ratgeber', a.id, 'index.html'), () => artikelPage(a)]))

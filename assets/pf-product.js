@@ -71,7 +71,7 @@
     var msg = V.message(p, sel, custom);
     $('#wa-link').href = 'https://wa.me/491776990017?text=' + encodeURIComponent(msg);
     $('#pf-sticky-wa').href = $('#wa-link').href;
-    $('#email-link').href = 'mailto:info@pack-factory.de?subject=' + encodeURIComponent('Anfrage ' + p.catalog.title) + '&body=' + encodeURIComponent(V.emailBody(p, sel, custom));
+    $('#email-link').href = 'mailto:' + ((p.kontakt && p.kontakt.email) || 'info@pack-factory.de') + '?subject=' + encodeURIComponent('Anfrage ' + p.catalog.title) + '&body=' + encodeURIComponent(V.emailBody(p, sel, custom));
     setText($('#pf-sticky-total'), s.total);
     setText($('#pf-sticky-line'), p.catalog.title + ' · ' + (V.parts(p, sel, custom).slice(-1)[0] || ''));
     window.PF_ITEM = { title: p.catalog.title, desc: msg, priceTotal: s.total, url: location.pathname, img: p.image.replace('-960.webp', '-480.webp') };
@@ -79,7 +79,10 @@
 
   // ── Mengenrechner: Verkäufe pro Tag → wie lange reicht jede Staffel ──
   var calcBox = document.getElementById('pf-calc');
-  var calcDays = 7;
+  var calcDays = calcBox ? +(calcBox.querySelector('.pf-calc-day.active') || { dataset: { days: 7 } }).dataset.days : 7;
+  // Empfohlener Vorrat (products.json → rechner.vorrat, z. B. 4–6 Monate): passende Mengen bekommen einen Hinweis
+  var vorrat = calcBox && calcBox.dataset.vorrat ? calcBox.dataset.vorrat.split('-').map(Number) : null;
+  function months(qty, perDay) { return qty / (perDay * calcDays / 7) / 30.44; }
   var nf0 = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
   function reach(qty, perDay) {
     var days = qty / (perDay * calcDays / 7);
@@ -102,7 +105,8 @@
       var t = V.tier(p, sel, c);
       var on = sel[p.qtyKey] === c.id;
       return '<li><button type="button" class="pf-calc-row' + (on ? ' active' : '') + '" data-pick="' + c.id + '" aria-pressed="' + on + '">'
-        + '<b>' + t.qty + '</b><span class="pf-calc-reach">reicht ' + reach(q.qty, n) + '</span>'
+        + '<b>' + t.qty + '</b><span class="pf-calc-reach">reicht ' + reach(q.qty, n)
+        + (vorrat && Math.round(months(q.qty, n)) >= vorrat[0] && Math.round(months(q.qty, n)) <= vorrat[1] ? ' <i class="pf-calc-tag">empfohlen</i>' : '') + '</span>'
         + '<span class="pf-calc-unit">' + t.line + (t.pct ? ' <em>−' + t.pct + ' %</em>' : '') + '</span></button></li>';
     }).join('');
   }
