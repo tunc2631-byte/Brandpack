@@ -813,3 +813,34 @@ body.pf-sticky-on .pf-footer { padding-bottom: 110px; }
   .pf-rail { grid-auto-columns: minmax(330px, 410px); }
   .pf-cat-img { max-width: 208px; }
 }
+
+/* Apothekenseite /apotheken/ und Hinweis auf der Startseite */
+.pf-apo-hero-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--s6); align-items: center; text-align: left; }
+.pf-apo-hero .pf-hero-cta { justify-content: flex-start; }
+.pf-apo-hero-img { margin: 0; }
+.pf-apo-hero-img img { width: 100%; height: auto; display: block; border-radius: var(--r-l); background: var(--paper); box-shadow: 0 1px 2px rgba(29, 29, 31, .06), 0 18px 40px -18px rgba(200, 16, 46, .22); }
+.pf-apo-hero-img figcaption, .pf-apo-gallery figcaption { font-size: 13px; color: var(--muted); margin-top: var(--s2); }
+.pf-apo-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); margin: var(--s5) 0 var(--s4); }
+.pf-apo-gallery figure { margin: 0; }
+.pf-apo-gallery img { width: 100%; height: auto; display: block; border-radius: var(--r-m); background: var(--paper); border: 1px solid var(--line); }
+.pf-apo-table { margin-top: var(--s5); }
+.pf-apo-table caption { caption-side: top; text-align: left; font-weight: 600; font-size: 15px; padding: 14px 14px 10px; }
+.pf-apo-table tbody th { font-weight: 600; white-space: nowrap; }
+.pf-apo-table tbody th span, .pf-apo-table td span { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.pf-apo-table td b { font-size: 15.5px; }
+.pf-apo-rechner { align-self: center; }
+.pf-apo-rechner td { text-align: right; }
+.pf-apo-hl > * { color: #C8102E; font-weight: 700; }
+.pf-apo-teaser { display: flex; align-items: center; gap: var(--s4); max-width: 760px; margin: var(--s5) auto 0; padding: var(--s3) var(--s5) var(--s3) var(--s3); border-radius: var(--r-m); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line), 0 10px 24px -16px rgba(200, 16, 46, .25); color: var(--ink); text-decoration: none; transition: transform .25s var(--ease), background-color .25s var(--ease); }
+.pf-apo-teaser img { width: 56px; height: auto; border-radius: 10px; background: var(--paper); flex: none; }
+.pf-apo-teaser b { display: block; font-size: 17px; color: var(--ink); }
+.pf-apo-teaser span { font-size: 15px; color: var(--muted); }
+.pf-apo-teaser:hover { transform: translateY(-1px); }
+.pf-apo-teaser:active { transform: translateY(0); }
+.pf-apo-teaser:focus-visible { outline: 3px solid var(--pink-ink); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .pf-apo-hero-in { grid-template-columns: 1fr; }
+  .pf-apo-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+.pf-apo-preise .pf-small { margin-top: var(--s4); }
+.pf-apo-table td { white-space: nowrap; }

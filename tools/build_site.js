@@ -189,7 +189,7 @@ function footer({ wa = true } = {}) {
   <div class="pf-wrap pf-foot-grid">
     <div class="pf-foot-brand">
       <img src="/Bilder/packfactory-logo.webp" alt="PackFactory" width="900" height="637" loading="lazy">
-      <p>Individuelle Verpackungslösungen für Gastronomie und Foodservice.</p>
+      <p>Individuelle Verpackungslösungen für Gastronomie, Foodservice und Apotheken.</p>
       <p><a href="https://wa.me/491776990017" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+491776990017">0177 6990017</a> · <a href="mailto:info@pack-factory.de">info@pack-factory.de</a></p>
     </div>
     <nav aria-label="Produkte"><h2>Produkte</h2><ul>
@@ -199,6 +199,7 @@ function footer({ wa = true } = {}) {
     </ul></nav>
     <nav aria-label="Branchen"><h2>Branchen</h2><ul>
       ${branchen.map(b => link(b.url, esc(b.label))).join('\n      ')}
+      ${link('/apotheken/', 'Apotheken')}
     </ul></nav>
     <nav aria-label="Unternehmen"><h2>Unternehmen</h2><ul>
       ${link('/ueber-uns/', '&Uuml;ber uns')}
@@ -312,7 +313,37 @@ ${h.produkte.map(stage).join('\n')}
     catalog: '      <!-- catalog:start -->\n' + products.map(p => '      ' + productCard(p, { cls: 'pf-card pf-pcard', badge: true, filter: true })).join('\n') + '\n      <!-- catalog:end -->',
     produktoptionen: products.map(p => `        <option>${esc(p.catalog.title)}</option>`).join('\n'),
     ratgeber: ratgeber.slice(0, 3).map(a => `      <a class="pf-tile" href="${esc(a.url)}"><b>${a.h1}</b><span>${a.lead}</span></a>`).join('\n'),
+    apo_preise: apoPreise(),
+    apo_rechner: apoRechner(),
   };
+}
+
+// Apothekenseite /apotheken/: Preise und Mengenrechner aus data/apotheken.json (nie Preise eintippen).
+const apo = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/apotheken.json'), 'utf8'));
+const deZahl = n => n.toLocaleString('de-DE');
+const deEuro = (v, d) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' €';
+function apoPreise() {
+  const head = apo.mengen.map(m => `<th scope="col">${deZahl(m)} Stück</th>`).join('');
+  const tabelle = (titel, braun) => `    <div class="pf-table-wrap pf-apo-table"><table class="pf-table">
+<caption>${titel}</caption>
+<thead><tr><th scope="col">Größe (B × T × H)</th>${head}</tr></thead>
+<tbody>
+${apo.groessen.map(g => `<tr><th scope="row">${esc(g.label)}<span>${esc(g.nutzung)}</span></th>${g.weiss.map((u, i) => {
+    const stueck = u - (braun ? g.abschlagBraun : 0);
+    return `<td><b>${deEuro(stueck / 10000, 3)}</b><span>= ${deEuro(Math.round(stueck * apo.mengen[i] / 100) / 100, 0)}</span></td>`;
+  }).join('')}</tr>`).join('\n')}
+</tbody></table></div>`;
+  return tabelle('Weiß, Henkel in Apothekenrot oder Ihrer Hausfarbe', false) + '\n' + tabelle('Braun aus 100 % Recyclingpapier, mit braunem Henkel', true);
+}
+function apoRechner() {
+  const r = apo.rechner;
+  const rows = r.tueten.map(t => `<tr${t === r.durchschnitt ? ' class="pf-apo-hl"' : ''}><th scope="row">${deZahl(t)}${t === r.durchschnitt ? ' (Ø)' : ''}</th><td>${deZahl(t * r.tageProMonat)}</td>${r.monate.map(m => `<td>${deZahl(t * r.tageProMonat * m)}</td>`).join('')}</tr>`).join('\n');
+  return `    <div class="pf-table-wrap pf-apo-table pf-apo-rechner"><table class="pf-table">
+<caption>Bei 6 Öffnungstagen pro Woche</caption>
+<thead><tr><th scope="col">Tüten pro Tag</th><th scope="col">pro Monat</th>${r.monate.map(m => `<th scope="col">${m} Monate</th>`).join('')}</tr></thead>
+<tbody>
+${rows}
+</tbody></table></div>`;
 }
 
 // Google-Bewertungen: echte Zahlen aus data/site.json → google (bei neuen Bewertungen dort anpassen).
@@ -1056,7 +1087,7 @@ ${trSeiten.map(t => `- [${plain(t.h1)}](${ORIGIN}${t.url})`).join('\n')}
 // Sitemap: alle Seiten, neue Produkte kommen automatisch dazu. Ohne lastmod, weil ein
 // von Hand gepflegtes Datum schnell veraltet und Google es dann ignoriert.
 function sitemap() {
-  const paths = ['/', '/ueber-uns/', '/designservice/', '/muster/'].concat(products.map(p => p.url), branchen.map(b => b.url), themen.map(t => t.url), ['/ratgeber/'], ratgeber.map(a => a.url), trSeiten.map(t => t.url), ['/impressum/', '/datenschutz/']);
+  const paths = ['/', '/ueber-uns/', '/designservice/', '/muster/', '/apotheken/'].concat(products.map(p => p.url), branchen.map(b => b.url), themen.map(t => t.url), ['/ratgeber/'], ratgeber.map(a => a.url), trSeiten.map(t => t.url), ['/impressum/', '/datenschutz/']);
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     paths.map(u => `  <url><loc>${ORIGIN}${u}</loc></url>`).join('\n') + '\n</urlset>\n';
 }
@@ -1067,7 +1098,7 @@ const pages = [['assets/pf-katalog.js', katalog], ['sitemap.xml', sitemap], ['ll
   .concat(trSeiten.map(t => [path.join(t.url.replace(/^\/|\/$/g, ''), 'index.html'), () => trPage(t)]))
   .concat([['ratgeber/index.html', ratgeberIndex]], ratgeber.map(a => [path.join('ratgeber', a.id, 'index.html'), () => artikelPage(a)]))
   .concat([['index.html', 'start'], ['ueber-uns/index.html', 'ueber-uns'], ['designservice/index.html', 'designservice'], ['muster/index.html', 'muster'],
-    ['impressum/index.html', 'impressum'], ['datenschutz/index.html', 'datenschutz']].map(([f, n]) => [f, () => sitePage(n)]));
+    ['impressum/index.html', 'impressum'], ['datenschutz/index.html', 'datenschutz'], ['apotheken/index.html', 'apotheken']].map(([f, n]) => [f, () => sitePage(n)]));
 
 // Weiterleitungen aus data/site.json → weiterleitungen ({ "/alt/": "/neu/" }): zusammengelegte Seiten.
 // GitHub Pages kennt keine 301, deshalb eine Seite mit sofortiger Weiterleitung und canonical aufs Ziel.

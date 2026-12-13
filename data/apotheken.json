@@ -1,0 +1,11 @@
+{
+  "_hinweis": "Preise für Apothekentüten (Seite /apotheken/). Stückpreise netto in 1/10.000 € (1130 = 0,113 €), weiß; braun = weiß minus abschlagBraun. Gleiche Preise wie im Apothekenbrief vom 11.12.2026.",
+  "mengen": [15000, 30000, 50000, 75000, 100000],
+  "groessen": [
+    { "id": "klein", "label": "18 × 8 × 22 cm", "nutzung": "Rezept, einzelne Packungen", "weiss": [1130, 1080, 1050, 980, 950], "abschlagBraun": 40 },
+    { "id": "standard", "label": "22 × 10 × 28 cm", "nutzung": "Standard am HV-Tisch", "weiss": [1230, 1180, 1150, 1090, 1050], "abschlagBraun": 80 }
+  ],
+  "rechner": { "tageProMonat": 26, "tueten": [100, 200, 500, 1000], "durchschnitt": 200, "monate": [4, 6] },
+  "telefon": { "anzeige": "0176 73216419", "tel": "+4917673216419" },
+  "email": "apotheken@pack-factory.de"
+}
