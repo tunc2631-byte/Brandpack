@@ -189,7 +189,7 @@ function footer({ wa = true } = {}) {
   <div class="pf-wrap pf-foot-grid">
     <div class="pf-foot-brand">
       <img src="/Bilder/packfactory-logo.webp" alt="PackFactory" width="900" height="637" loading="lazy">
-      <p>Individuelle Verpackungslösungen für Gastronomie, Foodservice und Apotheken.</p>
+      <p>Individuelle Verpackungslösungen für Gastronomie und Foodservice.</p>
       <p><a href="https://wa.me/491776990017" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+491776990017">0177 6990017</a> · <a href="mailto:info@pack-factory.de">info@pack-factory.de</a></p>
     </div>
     <nav aria-label="Produkte"><h2>Produkte</h2><ul>
@@ -290,8 +290,8 @@ ${designPick(designsOf(bySlug[x.slug]), 'web', '(max-width: 860px) 76vw, 480px')
   const hero = `<section class="pf-hero pf-shop-hero" aria-label="Bestseller">
   <div class="pf-wrap pf-shop-in">
     <div class="pf-shop-copy">
-      <h1 class="pf-shop-claim">Verpackungen mit Logo für Gastronomie und Apotheken<span>Deine Marke. Auf jeder Verpackung.</span></h1>
-      <div class="pf-shop-tabs" role="tablist" aria-label="Produkt wählen">
+      <h1 class="pf-shop-claim">Verpackungen mit Logo für die Gastronomie<span>Deine Marke. Auf jeder Verpackung.</span></h1>
+      <div class="pf-shop-tabs" role="tablist" aria-label="Bestseller wählen">
 ${h.produkte.map(tab).join('\n')}
       </div>
 ${h.produkte.map(copy).join('\n')}
