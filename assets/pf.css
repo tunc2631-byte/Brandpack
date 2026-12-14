@@ -465,12 +465,23 @@ article.pf-story .pf-prose h2:not(:first-child) { margin-top: var(--s7); }
 .pf-form-status.is-ok { color: var(--good); font-weight: 600; }
 
 /* Tüte selbst gestalten (Produktseite, assets/pf-gestalter.js): links Vorschau, rechts Eingaben */
+/* Schriften nur für die Druckvorschau im Gestalter (OFL, selbst gehostet; lädt erst bei Bedarf) */
+@font-face { font-family: "PF Montserrat"; src: url(/assets/fonts/montserrat-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "PF Montserrat"; src: url(/assets/fonts/montserrat-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "PF Nunito"; src: url(/assets/fonts/nunito-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "PF Playfair"; src: url(/assets/fonts/playfair-display-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 .pf-gest { background: var(--mist); }
 .pf-gest-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
-.pf-gest-stage { position: sticky; top: calc(var(--nav-h) + var(--s4)); background: radial-gradient(120% 80% at 50% 0%, #fff 0%, #fbfbfd 55%, #f0f0f4 100%); border-radius: var(--r-l); padding: var(--s5) var(--s4) var(--s4); box-shadow: var(--shadow-float); }
+.pf-gest-stage { position: sticky; top: calc(var(--nav-h) + var(--s4)); background: #fff; border-radius: var(--r-l); padding: var(--s5) var(--s4) var(--s4); box-shadow: var(--shadow-float); }
 .pf-gest-sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
 .pf-gest-side { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
-.pf-gest-side svg { width: 100%; height: auto; display: block; font-family: var(--font-display); }
+.pf-gest-side { width: 100%; }
+.pf-gest-canvas { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; isolation: isolate; }
+.pf-gest-photo, .pf-gest-photo img, .pf-gest-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pf-gest-photo.is-flip { transform: scaleX(-1); }
+.pf-gest-print { position: absolute; left: 0; top: 0; width: 880px; height: 1120px; transform-origin: 0 0; mix-blend-mode: multiply; pointer-events: none; }
+.pf-gest-print svg { display: block; width: 880px; height: 1120px; overflow: visible; }
+.pf-gest-seg.pf-gest-seg-3 { grid-template-columns: repeat(3, 1fr); }
 .pf-gest-side figcaption { font-size: 13px; font-weight: 600; color: var(--muted); }
 .pf-gest-meta { margin-top: var(--s3); text-align: center; font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .pf-gest-switch { display: none; }
@@ -518,7 +529,7 @@ article.pf-story .pf-prose h2:not(:first-child) { margin-top: var(--s7); }
   .pf-gest-switch { display: grid; grid-template-columns: 1fr; order: 2; }
   .pf-gest-switch .pf-gest-opt { min-height: 38px; font-size: 14px; padding: 0 12px; }
   .pf-gest-sides { order: 1; display: block; }
-  .pf-gest-side svg { max-height: min(26vh, 230px); }
+  .pf-gest-canvas { max-width: min(34vh, 300px); margin: 0 auto; }
   .pf-gest-side figcaption { display: none; }
   .pf-gest[data-seite="vorne"] .pf-gest-back, .pf-gest[data-seite="hinten"] .pf-gest-front { display: none; }
   .pf-gest-meta { order: 3; grid-column: 1 / -1; margin-top: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

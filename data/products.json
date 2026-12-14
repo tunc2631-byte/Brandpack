@@ -1387,29 +1387,48 @@
           "color": "#C8102E"
         },
         {
-          "file": "tuete-design-apotheke-braun",
-          "name": "Muster Apotheke, Braun",
-          "color": "#B98A62"
+          "file": "tuete-design-apotheke-rueckseite",
+          "name": "Muster Apotheke, Rückseite mit Ausfüllfeld für Abholung und Nachlieferung",
+          "color": "#C8102E"
         },
         {
-          "file": "tuete-design-apotheke-blau",
-          "name": "Muster Apotheke, Weiß mit blauem Henkel",
+          "file": "tuete-design-apotheke-bogen-blau",
+          "name": "Muster Apotheke, Design Bogen in Blau",
           "color": "#1F5AA6"
         },
         {
-          "file": "tuete-design-apotheke-gruen",
-          "name": "Muster Apotheke, Weiß mit grünem Henkel",
+          "file": "tuete-design-apotheke-klassisch-gruen",
+          "name": "Muster Apotheke, Design Klassisch in Grün",
           "color": "#23733F"
+        },
+        {
+          "file": "tuete-design-apotheke-braun",
+          "name": "Muster Apotheke, Braun",
+          "color": "#B98A62"
         }
       ]
     },
     "gestalter": {
       "titel": "Gestalte deine Tüte.",
       "sub": "Live-Vorschau, Entwurf kostenlos.",
-      "text": "Name, Hausfarbe, Rückseite: Probier aus, wie deine Tüte aussehen kann. Dein Logo und die genaue Schrift setzen wir im kostenlosen Entwurf ein.",
+      "text": "Wähle ein Design, tippe deinen Namen ein und sieh sofort, wie deine Tüte aussieht. Dein Logo und die genaue Schrift setzen wir im kostenlosen Entwurf ein.",
       "name": "Muster Apotheke",
       "zusatz": "Apotheke",
       "zeile": "Ihre Apotheke um die Ecke",
+      "designs": [
+        {
+          "id": "welle",
+          "name": "Welle"
+        },
+        {
+          "id": "bogen",
+          "name": "Bogen"
+        },
+        {
+          "id": "klassisch",
+          "name": "Klassisch"
+        }
+      ],
       "farben": [
         {
           "name": "Rot",
@@ -1434,7 +1453,55 @@
       ],
       "papier": "material",
       "rueckseite": "Jetzt bequem vorbestellen",
-      "feld": "Ausfüllfeld für Abholung und Nachlieferung"
+      "feld": "Ausfüllfeld für Abholung und Nachlieferung",
+      "feldAn": true,
+      "fotos": {
+        "weiss": {
+          "bild": "/Bilder/web/apotheke-tuete-blanko-weiss-960.webp",
+          "srcset": "/Bilder/web/apotheke-tuete-blanko-weiss-480.webp 480w, /Bilder/web/apotheke-tuete-blanko-weiss-960.webp 960w",
+          "henkel": "/Bilder/gestalter/apotheke-henkel-weiss.png",
+          "quad": [
+            [
+              0.236,
+              0.233
+            ],
+            [
+              0.778,
+              0.232
+            ],
+            [
+              0.783,
+              0.873
+            ],
+            [
+              0.287,
+              0.918
+            ]
+          ]
+        },
+        "braun": {
+          "bild": "/Bilder/web/apotheke-tuete-blanko-braun-960.webp",
+          "srcset": "/Bilder/web/apotheke-tuete-blanko-braun-480.webp 480w, /Bilder/web/apotheke-tuete-blanko-braun-960.webp 960w",
+          "quad": [
+            [
+              0.236,
+              0.228
+            ],
+            [
+              0.779,
+              0.231
+            ],
+            [
+              0.78,
+              0.886
+            ],
+            [
+              0.276,
+              0.913
+            ]
+          ]
+        }
+      }
     }
   },
   {

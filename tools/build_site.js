@@ -483,14 +483,25 @@ function gestalterSection(p) {
           <button type="button" class="pf-gest-opt" data-seite-btn="hinten" aria-pressed="false">Rückseite</button>
         </div>
         <div class="pf-gest-sides">
-          <figure class="pf-gest-side pf-gest-front"><svg id="pf-g-front" viewBox="0 0 260 380" role="img" aria-label="Vorschau Vorderseite"></svg><figcaption>Vorderseite</figcaption></figure>
-          <figure class="pf-gest-side pf-gest-back"><svg id="pf-g-back" viewBox="0 0 260 380" role="img" aria-label="Vorschau Rückseite"></svg><figcaption>Rückseite</figcaption></figure>
+${['vorne', 'hinten'].map(k => {
+  const f = g.fotos && g.fotos.weiss;
+  return `          <figure class="pf-gest-side pf-gest-${k === 'vorne' ? 'front' : 'back'}">
+            <div class="pf-gest-canvas" data-side="${k}">
+              ${f ? `<div class="pf-gest-photo"><img src="${esc(f.bild)}" srcset="${esc(f.srcset)}" sizes="(max-width: 860px) 60vw, 330px" alt="" width="960" height="960" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>` : ''}
+              <div class="pf-gest-print"><svg viewBox="0 0 220 280" width="880" height="1120" role="img" aria-label="Vorschau ${k === 'vorne' ? 'Vorderseite' : 'Rückseite'}"></svg></div>
+            </div>
+            <figcaption>${k === 'vorne' ? 'Vorderseite' : 'Rückseite'}</figcaption>
+          </figure>`;
+}).join('\n')}
         </div>
         <p class="pf-gest-meta"><span id="pf-g-size"></span> · QR-Code: Platzhalter</p>
       </div>
       <div class="pf-form pf-gest-form">
         <p class="pf-gest-text">${esc(g.text)}</p>
-        <label>Name deiner Apotheke<input id="pf-g-name" type="text" value="${esc(g.name)}" maxlength="40" autocomplete="organization" spellcheck="false"></label>
+${g.designs ? `        <fieldset class="pf-gest-set"><legend>Design</legend>
+          <div class="pf-gest-seg pf-gest-seg-3">${g.designs.map((d, i) => `<button type="button" class="pf-gest-opt${i ? '' : ' active'}" data-design="${esc(d.id)}" aria-pressed="${!i}">${esc(d.name)}</button>`).join('')}</div>
+        </fieldset>
+` : ''}        <label>Name deiner Apotheke<input id="pf-g-name" type="text" value="${esc(g.name)}" maxlength="40" autocomplete="organization" spellcheck="false"></label>
         <div class="pf-gest-logo">
           <label class="pf-gest-file"><input type="file" id="pf-g-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span>${UPLOAD_ICON}Eigenes Logo ausprobieren</span></label>
           <button type="button" class="pf-gest-del" id="pf-g-logo-del" hidden>Logo entfernen</button>
@@ -508,7 +519,7 @@ function gestalterSection(p) {
             <label>Website<input id="pf-g-web" type="text" inputmode="url" placeholder="deine-website.de" maxlength="40" autocomplete="url" spellcheck="false"></label>
             <label>Telefon<input id="pf-g-tel" type="tel" placeholder="z. B. 0511 …" maxlength="24" autocomplete="tel"></label>
           </div>
-          <label class="pf-gest-check"><input type="checkbox" id="pf-g-feld"><span>${esc(g.feld)}</span></label>
+          <label class="pf-gest-check"><input type="checkbox" id="pf-g-feld"${g.feldAn ? ' checked' : ''}><span>${esc(g.feld)}</span></label>
         </fieldset>
         <a id="pf-g-wa" class="pf-btn pf-btn-wa" href="https://wa.me/491776990017" target="_blank" rel="noopener">${WA_ICON}Entwurf per WhatsApp anfragen</a>
         <p class="pf-form-status">Kostenlos und unverbindlich. Dein Logo schickst du uns danach im Chat.</p>
