@@ -1402,6 +1402,39 @@
           "color": "#23733F"
         }
       ]
+    },
+    "gestalter": {
+      "titel": "Gestalte deine Tüte.",
+      "sub": "Live-Vorschau, Entwurf kostenlos.",
+      "text": "Name, Hausfarbe, Rückseite: Probier aus, wie deine Tüte aussehen kann. Dein Logo und die genaue Schrift setzen wir im kostenlosen Entwurf ein.",
+      "name": "Muster Apotheke",
+      "zusatz": "Apotheke",
+      "zeile": "Ihre Apotheke um die Ecke",
+      "farben": [
+        {
+          "name": "Rot",
+          "hex": "#C8102E"
+        },
+        {
+          "name": "Blau",
+          "hex": "#1F5AA6"
+        },
+        {
+          "name": "Grün",
+          "hex": "#23733F"
+        },
+        {
+          "name": "Petrol",
+          "hex": "#0E6E73"
+        },
+        {
+          "name": "Violett",
+          "hex": "#5B3A8E"
+        }
+      ],
+      "papier": "material",
+      "rueckseite": "Jetzt bequem vorbestellen",
+      "feld": "Ausfüllfeld für Abholung und Nachlieferung"
     }
   },
   {

@@ -25,6 +25,7 @@ const small = img => img.replace('-960.webp', '-480.webp');
 const WA_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
 const CART_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
 const CHECK_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const UPLOAD_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>';
 
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
 const year = 2026;
@@ -142,6 +143,7 @@ ${ld}
         <a href="/#produkte">Produkte</a>
         <a href="/designservice/">Designservice</a>
         <a href="/muster/">Muster</a>
+        <a href="/produkte/apothekentueten/">Apotheken</a>
         <a href="/ueber-uns/">&Uuml;ber uns</a>
         <a href="/#kontakt">Kontakt</a>
       </div>
@@ -157,6 +159,7 @@ ${ld}
   <a href="/#produkte" onclick="closeMenu()">Produkte</a>
   <a href="/designservice/" onclick="closeMenu()">Designservice</a>
   <a href="/muster/" onclick="closeMenu()">Kostenlose Muster</a>
+  <a href="/produkte/apothekentueten/" onclick="closeMenu()">Für Apotheken</a>
   <a href="/ueber-uns/" onclick="closeMenu()">&Uuml;ber uns</a>
   <a href="/#kontakt" onclick="closeMenu()">Kontakt</a>
   <p class="mm-title">Beliebt</p>
@@ -464,6 +467,57 @@ function crumbCat(p) {
   return c ? `<a href="${esc(c.seite)}">${esc(c.label)}</a>` : '<a href="/#produkte">Produkte</a>';
 }
 
+// Tüte selbst gestalten: Live-Vorschau (Daten: products.json → gestalter, Verhalten: assets/pf-gestalter.js)
+function gestalterSection(p) {
+  const g = p.gestalter;
+  if (!g) return '';
+  const sw = g.farben.map((f, i) => `<button type="button" class="pf-swatch${i ? '' : ' is-on'}" style="--c:${esc(f.hex)}" data-farbe="${esc(f.hex)}" data-name="${esc(f.name)}" aria-pressed="${!i}" aria-label="${esc(f.name)}"></button>`).join('');
+  return `
+<section class="pf-section pf-gest" id="gestalten" data-seite="vorne" aria-labelledby="pf-g-h">
+  <div class="pf-wrap">
+    <h2 class="pf-h2" id="pf-g-h">${esc(g.titel)} <span>${esc(g.sub)}</span></h2>
+    <div class="pf-gest-grid">
+      <div class="pf-gest-stage">
+        <div class="pf-gest-switch" role="group" aria-label="Seite wählen">
+          <button type="button" class="pf-gest-opt active" data-seite-btn="vorne" aria-pressed="true">Vorderseite</button>
+          <button type="button" class="pf-gest-opt" data-seite-btn="hinten" aria-pressed="false">Rückseite</button>
+        </div>
+        <div class="pf-gest-sides">
+          <figure class="pf-gest-side pf-gest-front"><svg id="pf-g-front" viewBox="0 0 260 380" role="img" aria-label="Vorschau Vorderseite"></svg><figcaption>Vorderseite</figcaption></figure>
+          <figure class="pf-gest-side pf-gest-back"><svg id="pf-g-back" viewBox="0 0 260 380" role="img" aria-label="Vorschau Rückseite"></svg><figcaption>Rückseite</figcaption></figure>
+        </div>
+        <p class="pf-gest-meta"><span id="pf-g-size"></span> · QR-Code: Platzhalter</p>
+      </div>
+      <div class="pf-form pf-gest-form">
+        <p class="pf-gest-text">${esc(g.text)}</p>
+        <label>Name deiner Apotheke<input id="pf-g-name" type="text" value="${esc(g.name)}" maxlength="40" autocomplete="organization" spellcheck="false"></label>
+        <div class="pf-gest-logo">
+          <label class="pf-gest-file"><input type="file" id="pf-g-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span>${UPLOAD_ICON}Eigenes Logo ausprobieren</span></label>
+          <button type="button" class="pf-gest-del" id="pf-g-logo-del" hidden>Logo entfernen</button>
+          <small>Bleibt auf deinem Gerät, wird nicht hochgeladen.</small>
+        </div>
+        <label>Zeile unten<input id="pf-g-zeile" type="text" value="${esc(g.zeile)}" maxlength="50"></label>
+        <fieldset class="pf-gest-set"><legend>Hausfarbe</legend>
+          <div class="pf-swatches">${sw}<label class="pf-swatch pf-swatch-own" id="pf-g-own" style="--c:${esc(g.farben[0].hex)}" title="Eigene Farbe"><input type="color" id="pf-g-color" value="${esc(g.farben[0].hex.toLowerCase())}" aria-label="Eigene Farbe wählen"></label></div>
+        </fieldset>
+        <fieldset class="pf-gest-set"><legend>Papier</legend>
+          <div class="pf-gest-seg"><button type="button" class="pf-gest-opt active" data-papier="weiss" aria-pressed="true">Weiß</button><button type="button" class="pf-gest-opt" data-papier="braun" aria-pressed="false">Braun</button></div>
+        </fieldset>
+        <fieldset class="pf-gest-set"><legend>Rückseite: „${esc(g.rueckseite)}“</legend>
+          <div class="pf-form-row">
+            <label>Website<input id="pf-g-web" type="text" inputmode="url" placeholder="deine-website.de" maxlength="40" autocomplete="url" spellcheck="false"></label>
+            <label>Telefon<input id="pf-g-tel" type="tel" placeholder="z. B. 0511 …" maxlength="24" autocomplete="tel"></label>
+          </div>
+          <label class="pf-gest-check"><input type="checkbox" id="pf-g-feld"><span>${esc(g.feld)}</span></label>
+        </fieldset>
+        <a id="pf-g-wa" class="pf-btn pf-btn-wa" href="https://wa.me/491776990017" target="_blank" rel="noopener">${WA_ICON}Entwurf per WhatsApp anfragen</a>
+        <p class="pf-form-status">Kostenlos und unverbindlich. Dein Logo schickst du uns danach im Chat.</p>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
 function page(p) {
   const c = readContent(p.slug);
   const sel = PF.defaults(p);
@@ -514,7 +568,7 @@ ${(p.notes || []).map(n => `    <p class="pf-note pf-note-top">${esc(n)}</p>`).j
       <button type="button" class="pf-btn pf-btn-primary" id="pf-add" onclick="addCurrentToCart()">${CART_ICON}In den Warenkorb</button>
       <a id="wa-link" class="pf-btn pf-btn-wa" href="${esc(waHref)}" target="_blank" rel="noopener">${WA_ICON}Direkt per WhatsApp anfragen</a>
     </div>
-    <p class="pf-buy-links"><a href="tel:${esc(k.tel)}" aria-label="Anrufen: ${esc(k.telText)}">Anrufen</a><span aria-hidden="true">·</span><a id="email-link" href="${esc(mailHref)}">E-Mail</a><span aria-hidden="true">·</span><a class="pf-buy-sample" href="/muster/">Kostenlose Muster</a></p>
+    <p class="pf-buy-links"><a href="tel:${esc(k.tel)}" aria-label="Anrufen: ${esc(k.telText)}">Anrufen</a><span aria-hidden="true">·</span><a id="email-link" href="${esc(mailHref)}">E-Mail</a><span aria-hidden="true">·</span><a class="pf-buy-sample" href="/muster/">Kostenlose Muster</a>${p.gestalter ? '<span aria-hidden="true">·</span><a href="#gestalten">Selbst gestalten</a>' : ''}</p>
     </div>
 
     <ul class="pf-assure">
@@ -522,7 +576,7 @@ ${c.assure.split('\n').map(l => '      ' + l.replace('<li>', `<li>${CHECK_ICON}<
     </ul>
   </div>
 </section>
-
+${gestalterSection(p)}
 ${related ? `<section class="pf-section pf-related" aria-labelledby="pf-related-h">
   <div class="pf-wrap">
     <h2 class="pf-h2" id="pf-related-h">Passt zu ${esc(p.catalog.title)}. <span>Alles im selben Look bestellen.</span></h2>
@@ -584,7 +638,7 @@ ${footer({ wa: false })}
 </div>
 
 <script type="application/json" id="pf-data">${data}</script>
-${scripts(['/assets/pf-pricing.js', '/assets/pf-view.js', '/assets/pf-product.js'])}`;
+${scripts(['/assets/pf-pricing.js', '/assets/pf-view.js', '/assets/pf-product.js'].concat(p.gestalter ? ['/assets/pf-gestalter.js'] : []))}`;
 }
 
 // Kleiner Katalog für den Warenkorb (Bilder, Vorschläge, Sets): erzeugt, nicht von Hand ändern.
