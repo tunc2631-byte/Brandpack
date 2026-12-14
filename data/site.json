@@ -128,6 +128,15 @@
         "kuru-pasta",
         "tueten"
       ]
+    },
+    {
+      "id": "apotheke",
+      "label": "Apotheke",
+      "bild": "apothekentueten",
+      "set": [
+        "apothekentueten"
+      ],
+      "seite": "/produkte/apothekentueten/"
     }
   ],
   "bestseller": [
@@ -284,6 +293,7 @@
     "url": "https://maps.google.com/maps?cid=18151248603790209457"
   },
   "weiterleitungen": {
-    "/baeckertueten-bedrucken/": "/produkte/broetchentueten/"
+    "/baeckertueten-bedrucken/": "/produkte/broetchentueten/",
+    "/apotheken/": "/produkte/apothekentueten/"
   }
 }
