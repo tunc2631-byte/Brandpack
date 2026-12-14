@@ -525,7 +525,7 @@ article.pf-story .pf-prose h2:not(:first-child) { margin-top: var(--s7); }
 .pf-form .pf-gest-check input:focus-visible { outline: 2px solid var(--pink-ink); outline-offset: 2px; border-color: var(--ink); }
 @media (max-width: 860px) {
   .pf-gest-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
-  .pf-gest-stage { top: calc(var(--nav-h) + var(--s2)); z-index: 5; padding: var(--s3); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s3); }
+  .pf-gest-stage { position: static; padding: var(--s3); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s3); }
   .pf-gest-switch { display: grid; grid-template-columns: 1fr; order: 2; }
   .pf-gest-switch .pf-gest-opt { min-height: 38px; font-size: 14px; padding: 0 12px; }
   .pf-gest-sides { order: 1; display: block; }
